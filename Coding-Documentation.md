@@ -3,8 +3,8 @@ We use Java with [WPILib](https://docs.wpilib.org/en/stable/docs/software/what-i
 To get started, go to \_Getting Started Page\_
 
 # Useful Links
-Java API
-W3Schools
-WPILib useful pages
-ChiefDelphi
-LeetCode
+* Java API
+* W3Schools
+* WPILib useful pages
+* ChiefDelphi
+* LeetCode
