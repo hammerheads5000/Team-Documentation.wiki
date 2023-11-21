@@ -7,3 +7,4 @@ To get started, go to [[Getting Started]]
 * [W3Schools](https://www.w3schools.com/java/) - Resource for Learning Java
 * [LeetCode](https://leetcode.com) - Java programming practice
 * [WPILib Command-based robot reference](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html#command-based-programming)
+* [CTRE Documentation](https://v5.docs.ctr-electronics.com/en/stable/) - Docs for many electronic components we use
