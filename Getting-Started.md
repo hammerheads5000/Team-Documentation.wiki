@@ -24,7 +24,7 @@ A simple interface for using GitHub is [GitHub Desktop](https://desktop.github.c
 For more in-depth control, use the CLI. It requires some technical knowledge but is much more flexible.
 
 ### GitLens
-Similar to GitHub Desktop, you can use visual interface, but only in VSCode. More in-depth than just GitHub Desktop, but probably not to be used alone. See [[Getting Started#Useful Extensions]]
+Similar to GitHub Desktop, you can use visual interface, but only in VSCode. More in-depth than just GitHub Desktop, but probably not to be used alone. See [Useful Extensions](https://github.com/hammerheads5000/Wiki/wiki/Getting-Started#useful-extensions)
 
 ## [CTRE](https://store.ctr-electronics.com/software/)
 We use many CTRE (Cross The Road Electronics) products, such as motors. 
