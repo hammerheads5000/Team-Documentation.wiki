@@ -9,7 +9,7 @@ To get started, go to [[Getting Started]]
 * [WPILib Command-based robot reference](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html#command-based-programming)
 
 # Cirriculum
-Google Drive of informational slideshows
-[General Slides](https://drive.google.com/drive/folders/1GouaELfAZGI7okMtGXX2MqJZVi0U_MMx?usp=drive_link)
-[Coding Slides](https://drive.google.com/drive/folders/1K7hC5m6sFLs9NenKV1Q8QCX1adceBUfO?usp=drive_link)
-[Build Slides](https://drive.google.com/drive/folders/1BGZGJrWWrx0Vr0N84WBK5xBlEv9fDGTB?usp=drive_link)
+Google Drive of informational slideshows:
+* [General Slides](https://drive.google.com/drive/folders/1GouaELfAZGI7okMtGXX2MqJZVi0U_MMx?usp=drive_link)
+* [Coding Slides](https://drive.google.com/drive/folders/1K7hC5m6sFLs9NenKV1Q8QCX1adceBUfO?usp=drive_link)
+* [Build Slides](https://drive.google.com/drive/folders/1BGZGJrWWrx0Vr0N84WBK5xBlEv9fDGTB?usp=drive_link)
