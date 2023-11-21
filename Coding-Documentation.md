@@ -3,9 +3,7 @@ We use Java with [WPILib](https://docs.wpilib.org/en/stable/docs/software/what-i
 To get started, go to [[Getting Started]]
 
 # Useful Links
-* Java API
-* W3Schools
-* WPILib useful pages
-* ChiefDelphi
-* LeetCode
+* [Java API](https://docs.oracle.com/javase/8/docs/api/)
+* [W3Schools](https://www.w3schools.com/java/) - Resource for Learning Java
+* [LeetCode](https://leetcode.com) - Java programming practice
 * [WPILib Command-based robot reference](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html#command-based-programming)
