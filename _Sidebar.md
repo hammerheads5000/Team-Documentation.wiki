@@ -4,4 +4,5 @@
 * [[Getting Started]]
 * [[Installing Software]]
 * [[Basic Motor Control Activity Reference]]
+* [[Pneumatic Control Reference]]
 </detail>
