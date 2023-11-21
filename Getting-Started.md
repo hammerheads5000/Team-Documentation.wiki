@@ -25,3 +25,15 @@ For more in-depth control, use the CLI. It requires some technical knowledge but
 
 ### GitLens
 Similar to GitHub Desktop, you can use visual interface, but only in VSCode. More in-depth than just GitHub Desktop, but probably not to be used alone. See [[Getting Started#Useful Extensions]]
+
+## [CTRE](https://store.ctr-electronics.com/software/)
+We use many CTRE (Cross The Road Electronics) products, such as motors. 
+
+### Phoenix Framework
+This includes the libraries you will need to use the code. Download the Phoenix Framework Installer for your appropriate OS. Note that we do not use LabVIEW, so you only need the Java libraries. 
+
+Once installed, you can add the library to your projects by going to the command pallet in VSCode (Ctrl+Shift+P or the WPILib icon in the top right) and selecting "Manage Vendor Libraries". To install a library into a project, select "Install New Libraries (Offline)" and adding "Phoenix (v5 and Pro)". 
+
+*Selecting another option (just v5 or Pro) can lead to incompatibilities, so make sure to select v5 **and** Pro.*
+### [Phoenix Tuner X](https://pro.docs.ctr-electronics.com/en/stable/docs/tuner/index.html)
+Used to manage devices and firmware, only necessary for managing electronic devices. Not needed if only coding. Install from respective app store.
