@@ -13,6 +13,7 @@ Example button trigger
 private Trigger exampleTrigger = controller.someButton();
 ```
 If it is an axis (sticks, etc), pass controller as argument to command constructor
+
 Also define commands and subsystems:
 ```java
 private ExampleSubsystem sub_example = new ExampleSubsystem(/*some arguments*/);
