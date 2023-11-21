@@ -1,6 +1,5 @@
-[[Home]]
-<details open>
-<summary><h1>[[Coding Documentation]]</h1></summary>
+## [[Home]]
+<details open><summary><h2>[[Coding Documentation]]</h2></summary>
 
 * [[Getting Started]]
 * [[Installing Software]]
