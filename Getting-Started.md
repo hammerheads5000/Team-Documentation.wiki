@@ -37,3 +37,6 @@ Once installed, you can add the library to your projects by going to the command
 *Selecting another option (just v5 or Pro) can lead to incompatibilities, so make sure to select v5 **and** Pro.*
 ### [Phoenix Tuner X](https://pro.docs.ctr-electronics.com/en/stable/docs/tuner/index.html)
 Used to manage devices and firmware, only necessary for managing electronic devices. Not needed if only coding. Install from respective app store.
+
+## [Path Planner](https://github.com/mjansen4857/pathplanner)
+Used to create auto paths. Also comes with a library to install into project. Not necessary if not doing auto.
