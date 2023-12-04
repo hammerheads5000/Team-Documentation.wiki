@@ -20,12 +20,13 @@ public class ExampleSubsystem extends SubsystemBase {
 
   // Most of the subsystem should be in methods that commands will call
   
-  public someAction(int amount) {
+  public void someAction(int amount) {
     someComponent.doSomething(amount);
   }
 
-  public anotherAction() {
+  public int anotherAction() {
     anotherComponent.doAThing(someComponent.getSomeValue());
+    return anotherComponent.getAValue();
   }
 
   @Override
