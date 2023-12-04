@@ -36,3 +36,5 @@ public class ExampleSubsystem extends SubsystemBase {
   }
 }
 ```
+
+Subsystems are usually created in RobotContainer.java, and then passed as arguments to commands, which call their methods.
