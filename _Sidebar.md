@@ -6,4 +6,5 @@
 * [[Basic Motor Control Activity Reference]]
 * [[Pneumatic Control Reference]]
 * [[Commands]]
+* [[Subsystems]]
 </detail>
