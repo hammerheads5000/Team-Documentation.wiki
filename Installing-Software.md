@@ -19,10 +19,10 @@ First, create an account and, if you wish to work on the code, make sure you are
 A simple interface for using GitHub is [GitHub Desktop](https://desktop.github.com/), which is useful if you do not want to use the command-line interface (CLI). Simply install, login, and clone the appropriate repository, either by choosing from the list or copying the URL.
 
 ## Command-Line Interface
-For more in-depth control, use the CLI. It requires some technical knowledge but is much more flexible.
+For more in-depth control, use the CLI. It requires some technical knowledge but is much more flexible. Simply install [git](https://git-scm.com/downloads) and use your preferred terminal.
 
 ## GitLens
-Similar to GitHub Desktop, you can use visual interface, but only in VSCode. More in-depth than just GitHub Desktop, but probably not to be used alone. See [Useful Extensions](https://github.com/hammerheads5000/Wiki/wiki/Getting-Started#useful-extensions)
+Similar to GitHub Desktop, you can use a visual interface, but only in VSCode. More in-depth than just GitHub Desktop, but probably not to be used alone. See [Useful Extensions](https://github.com/hammerheads5000/Wiki/wiki/Getting-Started#useful-extensions)
 
 # CTRE
 We use many CTRE (Cross The Road Electronics) products, such as motors. 
