@@ -8,4 +8,5 @@
 * [[Commands]]
 * [[Subsystems]]
 * [[RobotContainer.java]]
+* [[NetworkTables]]
 </detail>
