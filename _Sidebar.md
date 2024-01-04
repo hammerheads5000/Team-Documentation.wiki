@@ -9,4 +9,5 @@
 * [[Subsystems]]
 * [[RobotContainer.java]]
 * [[NetworkTables]]
+* [[Github Basics]]
 </detail>
