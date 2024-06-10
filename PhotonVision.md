@@ -45,12 +45,12 @@ else {
 }
 ```
 ## With PhotonLib
-Use the [PhotonLib documentation](https://docs.photonvision.org/en/latest/docs/programming/photonlib/index.html) for reference. 
+PhotonLib is better for more complex uses such as pose estimation. Use the [PhotonLib documentation](https://docs.photonvision.org/en/latest/docs/programming/photonlib/index.html) for reference. 
 ### Getting Basic Info
 To create a camera:
 ```java
 // Change this to match the name of your camera set in the UI
-PhotonCamera camera = new PhotonCamera("photonvision");
+PhotonCamera camera = new PhotonCamera("Camera Name");
 ```
 Then, to get the result from the pipeline:
 ```java
