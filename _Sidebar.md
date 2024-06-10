@@ -10,5 +10,5 @@
 * [[RobotContainer.java]]
 * [[NetworkTables]]
 * [[Github Basics]]
-* [[Limelight]]
+* [[PhotonVision]]
 </detail>
