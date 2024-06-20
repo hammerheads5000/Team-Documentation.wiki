@@ -3,8 +3,9 @@
 
 * [[Getting Started]]
 * [[Installing Software]]
-* [[Basic Motor Control Activity Reference]]
-* [[Pneumatic Control Reference]]
+* Activity References
+  * [[Basic Motor Control Activity Reference]]
+  * [[Pneumatic Control Reference]]
 * [[Commands]]
 * [[Subsystems]]
 * [[RobotContainer.java]]
