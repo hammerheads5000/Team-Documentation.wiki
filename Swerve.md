@@ -1,6 +1,6 @@
 Swerve is a type of drivetrain where all wheels can rotate and move independently of one another. It allows moving the robot in any direction with any angular velocity while maintaining power and speed. This won't go in depth into the math and algorithms behind swerve drives, only how to implement them in code. To learn more about the dynamics, see [this blog post](https://dominik.win/blog/programming-swerve-drive/).
 # Characterization
-First, you need to characterize the swerve drive. This means measuring the dimensions, gear ratios, etc., and setting PID constants. There are a lot of constants, so seeing them all at once can be overwhelming. For that reason, we will break it down into more manageable chunks.
+First, you need to characterize the swerve drive. This means measuring the dimensions, gear ratios, etc., and setting PID constants in the [[Constants]] file. There are a lot of constants, so seeing them all at once can be overwhelming. For that reason, we will break it down into more manageable chunks.
 ## Dimensions
 Measure the distance between the *centers* of swerve modules, as well as the wheel radius, and then make constants for them as such:
 ```java
@@ -45,9 +45,67 @@ private static final Slot0Configs driveMotorGains = new Slot0Configs()
         .withKV(0.123) // output per unit of velocity (rps)
         .withKA(0); // output per unit of acceleration (rps/s)
 ```
-## Output type
-This determines how the motors are controlled. We use TorqueCurrentFOC, which controllers the current to the motors:
+## Output/Request type
+Output type how the motors are controlled. We use TorqueCurrentFOC, which controllers the current to the motors:
 ```java
 private static final ClosedLoopOutputType steerMotorClosedLoopOutput = ClosedLoopOutputType.TorqueCurrentFOC;
 private static final ClosedLoopOutputType driveMotorClosedLoopOutput = ClosedLoopOutputType.TorqueCurrentFOC;
 ```
+RequestType determines how the motors' targets should be set and reached:
+```java
+public static final DriveRequestType driveRequestType = DriveRequestType.Velocity;
+public static final SteerRequestType steerRequestType = SteerRequestType.MotionMagicExpo;
+```
+We use Velocity for the drive request, which will try to move the drive motors at a set velocity and maintain a constant drive speed. We use [MotionMagicExpo](https://v6.docs.ctr-electronics.com/en/latest/docs/api-reference/device-specific/talonfx/motion-magic.html#motion-magic-expo) for the steer request because it aims for a set position with CTRE's custom motion profile that allows fast and accurate control.
+## Misc.
+```java
+private static final Measure<Velocity<Distance>> speedAt12Volts = FeetPerSecond.of(13.0);
+private static final SteerFeedbackType feedbackSource = SteerFeedbackType.FusedCANcoder;
+...
+public static final Measure<Velocity<Distance>> velocityDeadband = defaultDriveSpeed.times(0.02);
+public static final Measure<Velocity<Angle>> rotationDeadband = defaultRotSpeed.times(0.01);
+```
+`speedAt12Volts`, as the name implies, defines how fast the robot moves at full speed. This can be hard to measure, but it is only used in open-loop control, which we rarely use for swerve, so an estimate works well enough.
+
+`feedbackSource` defines where the steer motors should get their sensor info from. FusedCANcoder is the typical value which just means the motor will use the connected CANcoder in conjunction with its internal rotor. 
+
+The deadbands set the minimum speeds for the drivetrain to try and move. Keep these low.
+# Constants Factory
+Now, it is time to combine all of these constants into one constants factory. You will later use this to create a `SwerveDrivetrain`.
+```java
+private static final SwerveModuleConstantsFactory constantsCreator = new SwerveModuleConstantsFactory()
+                .withDriveMotorGearRatio(driveMotorGearRatio)
+                .withSteerMotorGearRatio(steerMotorGearRatio)
+                .withWheelRadius(wheelRadius.in(Inches))
+                .withSlipCurrent(slipCurrent.in(Amps))
+                .withSteerMotorGains(steerMotorGains)
+                .withDriveMotorGains(driveMotorGains)
+                .withSteerMotorClosedLoopOutput(steerMotorClosedLoopOutput)
+                .withDriveMotorClosedLoopOutput(driveMotorClosedLoopOutput)
+                .withSpeedAt12VoltsMps(speedAt12Volts.in(MetersPerSecond))
+                .withFeedbackSource(feedbackSource)
+                .withCouplingGearRatio(couplingGearRatio);
+```
+## Modules
+Now, we need to characterize each module. Each module gets its own class:
+```java
+private static final class FrontLeft {
+    private static final int steerId = 7; // CAN id of steer motor
+    private static final int driveId = 22; // CAN id of drive motor
+    private static final int encoderId = 2; // CAN id of encoder (CANcoder)
+    private static final double encoderOffset = -0.446;
+    private static final double xPos = swerveLength.in(Meters) / 2; // meters to front
+    private static final double yPos = swerveWidth.in(Meters) / 2; // meters to left
+    private static final boolean invertedSteer = true;
+    private static final boolean invertedDrive = true;
+
+    public static final SwerveModuleConstants moduleConstants = constantsCreator.createModuleConstants(
+            steerId, driveId, encoderId, encoderOffset, xPos, yPos, invertedDrive)
+            .withSteerMotorInverted(invertedSteer);
+}
+```
+The one tricky part of this is the encoderOffset. If you have no starting value, set it to zero. Then, once everything is set up, physically align all the wheels, then open [Tuner X](https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/index.html) to read off the encoder values that you can then negate and set the offsets to.
+
+You repeat this whole process for each swerve module.
+## Swerve Drivetrain
+It's finally time to creat the drivetrain! First 
