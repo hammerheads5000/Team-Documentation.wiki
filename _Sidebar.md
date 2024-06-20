@@ -12,4 +12,5 @@
 * [[NetworkTables]]
 * [[Github Basics]]
 * [[PhotonVision]]
+* [[Swerve]]
 </detail>
