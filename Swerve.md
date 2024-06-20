@@ -70,7 +70,7 @@ public static final Measure<Velocity<Angle>> rotationDeadband = defaultRotSpeed.
 `feedbackSource` defines where the steer motors should get their sensor info from. FusedCANcoder is the typical value which just means the motor will use the connected CANcoder in conjunction with its internal rotor. 
 
 The deadbands set the minimum speeds for the drivetrain to try and move. Keep these low.
-# Constants Factory
+## Constants Factory
 Now, it is time to combine all of these constants into one constants factory. You will later use this to create a `SwerveDrivetrain`.
 ```java
 private static final SwerveModuleConstantsFactory constantsCreator = new SwerveModuleConstantsFactory()
@@ -108,4 +108,66 @@ The one tricky part of this is the encoderOffset. If you have no starting value,
 
 You repeat this whole process for each swerve module.
 ## Swerve Drivetrain
-It's finally time to creat the drivetrain! First 
+It's finally time to create the drivetrain! First, we create `SwerveDrivetrainConstants` from previously-defined constants:
+```java
+private static final SwerveDrivetrainConstants drivetrainConstants = new SwerveDrivetrainConstants()
+        .withCANbusName(HighSpeedCANbusName).withPigeon2Id(pigeon2Id);
+```
+And then the drivetrain:
+```java
+public static final SwerveDrivetrain drivetrain = new SwerveDrivetrain(
+        drivetrainConstants,
+        FrontLeft.moduleConstants,
+        FrontRight.moduleConstants,
+        BackLeft.moduleConstants,
+        BackRight.moduleConstants);
+```
+## Current Limits
+Current limits make sure the motors are not overloaded. The motors can draw up to the supply current threshold for the supply time threshold and continuously up to the supply current limit. 
+```java
+public static final CurrentLimitsConfigs angleCurrentLimits = new CurrentLimitsConfigs()
+        .withSupplyCurrentLimit(20)
+        .withSupplyCurrentThreshold(40)
+        .withSupplyTimeThreshold(0.1);
+
+public static final CurrentLimitsConfigs driveCurrentLimits = new CurrentLimitsConfigs()
+        .withSupplyCurrentLimit(40)
+        .withSupplyCurrentThreshold(40)
+        .withSupplyTimeThreshold(0.1);
+```
+## Neutral Mode
+For the final constants, we have neutral modes. A NeutralModeValue of `Brake` means the motor will supply power to keep the motor static when set to neutral, while `Coast` allows the motor to continue to move freely.
+```java
+public static final NeutralModeValue angleNeutralMode = NeutralModeValue.Brake;
+public static final NeutralModeValue driveNeutralMode = NeutralModeValue.Coast;
+```
+# The Swerve Subsystem
+The swerve [[subsystem|Subsystems]] contains most of the swerve drive functionality. For reference, see our [2024 Swerve.java file](https://github.com/hammerheads5000/2024Crescendo/blob/main/src/main/java/frc/robot/subsystems/Swerve.java). 
+## Variables
+- `SwerveDrivetrain drivetrain`: the drivetrain defined in SwerveConstants
+- Requests
+  - `SwerveRequest.FieldCentric fieldCentricRequest`: used for most driving; relative to field
+  - `SwerveRequest.RobotCentric robotCentricRequest`: drive the robot relative to its own orientation
+  - `SwerveRequest.ApplyChassisSpeeds chassisSpeedsRequest`: used for auto control through a `ChassisSpeeds` object
+- [[NetworkTables]] subscribers and publishers: defined in LoggingConstants for logging
+- `Field2d field`: displays the robot's position on the game field for use in SmartDashboard/Shuffleboard
+## Constructor
+- Initializes instance variables
+- Configs
+  - Applies Pigeon configuration to the drivetrain
+  - Loops through swerve modules and applies current limits
+- Sets up heading PID controller
+- Creates AprilTag [[NetworkTables]] listener to update odometry with any new [[vision|PhotonVision]] measurements
+- Puts the field onto SmartDashboard/Shuffleboard for drivers to see
+- Applies vision measurement matrix to tune the influence of vision measurements on odometry
+## Methods
+- `driveFieldCentric`: drive with the `fieldCentricRequest`
+- `driveFacingAngle`: drive with the `fieldCentricRequest` while using the headingPID to face a desired angle
+- `driveFacingNote`: same as `driveFacingAngle`, but uses different `noteAlignmentPID`
+- `driveRobotCentric` with `xVel`, `yVel`, and `rot`: drive with the `robotCentricRequest` (not generally used)
+- `driveRobotCentric` with `chassisSpeeds`: drive with the `chassisSpeedsRequest`
+- `getChassisSpeeds`: returns current desired `ChassisSpeeds`
+- `resetPose`: without an argument, resets the field-relative heading so that 'forward' is now the robot's current orientation. With an argument, resets to the supplied pose
+- `getPose`: returns the robot's current `Pose2d` representing position and rotation
+- `applyVisionMeasurement`: updates the swerve's odometry with a vision measurement; mostly called through the AprilTag listener
+- `periodic`: called every update loop; updates `field` and logs `ModuleStates`, `ModuleTargets`, and rotation
