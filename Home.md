@@ -1,5 +1,6 @@
 Welcome to the Hammerheads Team 5000 wiki!
 
+Check out the [coding documentation](https://github.com/hammerheads5000/Team-Documentation/wiki/Coding-Documentation)
 # Curriculum
 We have a Google Drive of (somewhat incomplete) informational slideshows:
 * [General Slides](https://drive.google.com/drive/folders/1GouaELfAZGI7okMtGXX2MqJZVi0U_MMx?usp=drive_link)
